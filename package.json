@@ -1,0 +1,9 @@
+{
+  "name": "waterwave-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "uv run --no-project --python 3.14 python -m http.server 8170 --directory docs"
+  }
+}
