@@ -44,16 +44,6 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
 
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-.moon {
-  position: absolute;
-  right: 12vw;
-  bottom: 24%;
-  width: clamp(120px, 24vw, 380px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--moon);
-}
-
 .top {
   position: relative;
   z-index: 1;
@@ -73,7 +63,20 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
   flex-wrap: wrap;
   align-content: flex-end;
   gap: calc(8 * var(--unit)) 0;
-  padding: 24px var(--edge) clamp(16px, 3cqw, 40px);
+  --foot: clamp(16px, 3cqw, 40px);
+  --rows: 154;
+  padding: 24px var(--edge) var(--foot);
+}
+/* The moon. --rows is the height of the lettering in units, so it always sits just above the name. */
+.name::before {
+  content: "";
+  position: absolute;
+  right: 22%;
+  bottom: calc(var(--rows) * var(--unit) + var(--foot) + 16px);
+  width: min(58 * var(--unit), 14vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--moon);
 }
 .word { display: block; width: calc(var(--w) * var(--unit)); }
 .word:last-child { margin-right: 30%; }
@@ -108,9 +111,9 @@ h2 { font-weight: 500; font-size: clamp(28px, 2.4vw, 36px); line-height: 1.1; le
 footer { padding: 24px var(--edge) 32px; font-size: 16px; line-height: 24px; }
 
 @media (max-aspect-ratio: 4/5) {
-  .name { --unit: calc((100cqw - 2 * var(--edge)) / var(--tall-line)); }
+  .name { --unit: calc((100cqw - 2 * var(--edge)) / var(--tall-line)); --rows: 235; }
+  .name::before { right: 36%; width: calc(104 * var(--unit)); }
   .word:last-child { margin-right: 0; }
-  .moon { width: 56vw; right: 6vw; bottom: 40%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
